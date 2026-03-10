@@ -5,7 +5,6 @@ defmodule RumblLiveviewAppWeb.Auth.SignIn do
   alias RumblLiveviewApp.Schema.User
 
   def mount(_params, _session, socket) do
-
     login_changeset = User.login_changeset(%User{}, %{})
 
     {:ok,
