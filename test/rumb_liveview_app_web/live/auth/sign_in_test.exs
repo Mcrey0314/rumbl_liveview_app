@@ -30,5 +30,27 @@ defmodule RumbLiveviewAppWeb.Auth.SignInTest do
           })
         assert_redirect(view, "/dashboard?user_id=#{user.id}")
     end
+
+    test "login fails with incorrect password", %{view: view} do
+      user =
+        %User {
+          name: "Claire",
+          email: "mcreyes0314@gmail.com",
+          password_hash: Bcrypt.hash_pwd_salt("12345678")
+        }
+        |> Repo.insert!()
+
+      html =
+        view
+          |> element("form")
+          |> render_submit(%{
+              "user" => %{
+                "email" => user.email,
+                "password" =>  "test1234"
+              }
+          })
+
+      assert html =~ "Invalid email or password"
+    end
   end
 end

@@ -252,7 +252,6 @@ defmodule RumblLiveviewAppWeb.Auth.SignIn do
           }
       end
     else
-      # Fields are missing or invalid, just assign the changeset
       {:noreply,
         socket
         |> assign(form: to_form(changeset |> Map.put(:action, :insert)))
