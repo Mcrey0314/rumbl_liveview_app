@@ -8,7 +8,7 @@ defmodule RumbLiveviewAppWeb.Auth.SignInTest do
   describe "sign in feature" do
     setup %{conn: conn} do
       {:ok, view, _html} = live(conn, "/sign_in")
-      %{view: view, conn: conn}
+      %{view: view}
     end
 
     test "login succeeds with valid credentials", %{view: view} do
