@@ -55,6 +55,19 @@ defmodule RumbLiveviewAppWeb.Auth.ForgotTest do
 
         assert html =~ "success"
       end
+
+      test "invalid email", %{view: view} do
+        view
+        |> element("button[phx-click='open_forgot_modal']")
+        |> render_click()
+
+        html =
+          view
+            |> element("form[phx-submit='auth_email']")
+            |> render_submit(%{"user" => %{"email" => "test@gmail.com"}})
+
+        assert html =~ "Invalid email"
+      end
     end
   end
 end
