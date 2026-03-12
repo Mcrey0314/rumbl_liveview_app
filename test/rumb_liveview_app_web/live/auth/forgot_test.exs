@@ -110,6 +110,29 @@ defmodule RumbLiveviewAppWeb.Auth.ForgotTest do
             |> element("form[phx-submit='reset_password']")
             |> render_submit(%{"user" => %{"new_password" => "1234"}})
       end
+
+      test "password reset successfully", %{view: view} do
+        user =
+          %User{
+            email: "mcreyes0314@gmail.com"
+          }
+          |> Repo.insert!()
+
+        view
+          |> element("button[phx-click='open_forgot_modal']")
+          |> render_click()
+
+        view
+          |> element("form[phx-submit='auth_email']")
+          |> render_submit(%{"user" => %{"email" => user.email}})
+
+        html =
+          view
+            |> element("form[phx-submit='reset_password']")
+            |> render_submit(%{"user" => %{"new_password" => "12345678"}})
+
+        assert html =~ "success"
+      end
     end
   end
 end
