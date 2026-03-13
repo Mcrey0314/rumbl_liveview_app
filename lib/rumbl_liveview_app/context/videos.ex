@@ -9,9 +9,9 @@ defmodule RumblLiveviewApp.Context.Videos do
   end
 
   def get_video!(id) do
-    RumblLiveviewApp.Schema.Video
-    |> RumblLiveviewApp.Repo.get!(id)
-    |> RumblLiveviewApp.Repo.preload(:user)
+    Video
+    |> Repo.get!(id)
+    |> preload(:user)
   end
 
   def create_video(attrs \\ %{}) do

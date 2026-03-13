@@ -44,7 +44,6 @@ defmodule RumblLiveviewAppWeb.Auth.SignIn do
     ~H"""
       <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
         <div class="bg-white rounded-lg shadow-xl w-full max-w-lg p-6">
-
           <form phx-submit="auth_email">
             <h1 class="text-lg text-blue-600 text-center m-2 font-semibold">Forgot Password</h1>
             <p class="text-center text-gray-600">Enter your email to reset your password</p>
@@ -74,7 +73,6 @@ defmodule RumblLiveviewAppWeb.Auth.SignIn do
                 Next
               </button>
             </div>
-
           </form>
         </div>
       </div>
@@ -159,7 +157,7 @@ defmodule RumblLiveviewAppWeb.Auth.SignIn do
     """
   end
 
-  defp sign_in_layout(assigns) do
+  def sign_in_layout(assigns) do
     ~H"""
     <div class="flex min-h-full flex-col px-6 py-12 lg:px-8">
       <div class="mt-20 text-center">
@@ -206,7 +204,7 @@ defmodule RumblLiveviewAppWeb.Auth.SignIn do
         </.form>
 
         <div class="mt-4 text-center">
-          <p>Don't have an account?</p>
+          <p class="text-gray-600">Don't have an account?</p>
           <a href="/sign_up" class="font-semibold text-blue-600 hover:text-blue-500 dark:text-indigo-400 dark:hover:text-blue-300">
             Sign up
           </a>
@@ -252,7 +250,6 @@ defmodule RumblLiveviewAppWeb.Auth.SignIn do
           }
       end
     else
-      # Fields are missing or invalid, just assign the changeset
       {:noreply,
         socket
         |> assign(form: to_form(changeset |> Map.put(:action, :insert)))

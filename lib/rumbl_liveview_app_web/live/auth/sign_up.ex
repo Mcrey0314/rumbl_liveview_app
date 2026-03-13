@@ -22,8 +22,8 @@ defmodule RumblLiveviewAppWeb.Auth.SignUp do
     ~H"""
       <div class="flex min-h-full flex-col px-6 py-12 lg:px-8">
         <div class="mt-20 text-center">
-          <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Sign up</h1>
-          <p class="mt-2 text-gray-600">Join Rumbl and start sharing videos!</p>
+          <h1 class="text-2xl font-bold text-white-900">Sign up</h1>
+          <p class="mt-2 text-white-600">Join Rumbl and start sharing videos!</p>
       </div>
 
       <div class="mt-6 sm:mx-auto sm:w-full sm:max-w-lg">
@@ -38,7 +38,7 @@ defmodule RumblLiveviewAppWeb.Auth.SignUp do
           </a>
       </div>
 
-      <div class="mt-6 sm:mx-auto sm:w-full sm:max-w-lg bg-white dark:bg-gray-800 shadow-lg rounded-lg p-6">
+      <div class="mt-6 sm:mx-auto sm:w-full sm:max-w-lg bg-white shadow-lg rounded-lg p-6">
         <%= for {type, msg} <- @flash do %>
           <div class={"mb-4 px-4 py-2 rounded " <>
             (if type == :info, do: "bg-green-100 text-green-800", else: "bg-red-100 text-red-800")}>
@@ -59,39 +59,39 @@ defmodule RumblLiveviewAppWeb.Auth.SignUp do
         <% end %>
 
         <form method="POST" phx-submit="register">
-          <label class="block text-sm font-medium text-gray-900 dark:text-gray-100 mt-2">Name</label>
+          <label class="block text-sm font-medium text-gray-900 mt-2">Name</label>
           <input
             placeholder="Enter your name"
             name="user[name]"
             type="text"
             required
-            class="mt-2 block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 sm:text-sm/6 dark:bg-white/5 dark:text-white dark:outline-white/10 dark:placeholder:text-gray-500 dark:focus:outline-blue-500"
+            class="mt-2 block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 sm:text-sm/6 dark:text-white dark:outline-white/10 dark:placeholder:text-gray-500 dark:focus:outline-blue-500"
           />
 
-          <label class="block text-sm font-medium text-gray-900 dark:text-gray-100 mt-2">Email</label>
+          <label class="block text-sm font-medium text-gray-900 mt-2">Email</label>
           <input
             placeholder="Enter your email"
             name="user[email]"
             type="email"
             required
-            class="mt-2 block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 sm:text-sm/6 dark:bg-white/5 dark:text-white dark:outline-white/10 dark:placeholder:text-gray-500 dark:focus:outline-blue-500"
+            class="mt-2 block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 sm:text-sm/6 dark:text-white dark:outline-white/10 dark:placeholder:text-gray-500 dark:focus:outline-blue-500"
           />
 
-          <label class="block text-sm font-medium text-gray-900 dark:text-gray-100 mt-2">Password</label>
+          <label class="block text-sm font-medium text-gray-900 mt-2">Password</label>
           <input
             placeholder="Enter your password"
             name="user[password]"
             type="password"
             required
-            class="mt-2 block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 sm:text-sm/6 dark:bg-white/5 dark:text-white dark:outline-white/10 dark:placeholder:text-gray-500 dark:focus:outline-blue-500"
+            class="mt-2 block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 sm:text-sm/6 dark:text-white dark:outline-white/10 dark:placeholder:text-gray-500 dark:focus:outline-blue-500"
           />
 
           <button type="submit" class="mt-6 w-full rounded-md bg-blue-600 px-3 py-1.5 text-white hover:bg-indigo-500">Sign up</button>
         </form>
 
         <div class="mt-4 text-center">
-          <p>Already have an account?</p>
-          <a  href="/sign_in" class="font-semibold text-blue-600 hover:text-blue-500 dark:text-indigo-400 dark:hover:text-blue-300">Sign in</a>
+          <p class="text-gray-600">Already have an account?</p>
+          <a  href="/sign_in" class="font-semibold text-blue-600 hover:text-blue-500 dark:hover:text-blue-300">Sign in</a>
         </div>
       </div>
     </div>

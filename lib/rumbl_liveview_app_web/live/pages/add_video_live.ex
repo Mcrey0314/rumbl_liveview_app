@@ -36,48 +36,7 @@ defmodule RumblLiveviewAppWeb.Pages.AddVideoLive do
     end
   end
 
-  def handle_event("logout", _, socket) do
-    {:noreply, push_navigate(socket, to: "/")}
-  end
-
-  def handle_event("profile", _, socket) do
-    {:noreply, push_navigate(socket, to: "/profile?user_id=#{socket.assigns.current_user.id}")}
-  end
-
-  def handle_event("navigate", %{"path" => path}, socket) do
-    {:noreply, push_navigate(socket, to: path)}
-  end
-
-  def handle_event("save", %{"video" => params}, socket) do
-    user_id = socket.assigns.current_user.id
-    params = Map.put(params, "user_id", user_id)
-
-    case Videos.create_video(params) do
-      {:ok, _video} ->
-        {:noreply,
-          socket
-          |> put_flash(:info, "Video saved successfully!")
-          |> assign(form: to_form(Video.changeset(%Video{}, %{})))
-        }
-
-      {:error, changeset} ->
-        {:noreply, assign(socket, form: to_form(changeset))}
-    end
-  end
-
-  # Validate Form
-  def handle_event("validate", %{"video" => params}, socket) do
-
-    changeset =
-      socket.assigns.form.source
-      |> Video.changeset(params)
-      |> dbg()
-      |> Map.put(:action, :validate)
-
-    {:noreply, assign(socket, form: to_form(changeset))}
-  end
-
-  # Render
+  # render
   def render(assigns) do
     ~H"""
     <div class="min-h-screen flex flex-col bg-gray-50">
@@ -165,5 +124,47 @@ defmodule RumblLiveviewAppWeb.Pages.AddVideoLive do
       </div>
     </div>
     """
+  end
+
+  # events
+  def handle_event("logout", _, socket) do
+    {:noreply, push_navigate(socket, to: "/")}
+  end
+
+  def handle_event("profile", _, socket) do
+    {:noreply, push_navigate(socket, to: "/profile?user_id=#{socket.assigns.current_user.id}")}
+  end
+
+  def handle_event("navigate", %{"path" => path}, socket) do
+    {:noreply, push_navigate(socket, to: path)}
+  end
+
+  def handle_event("save", %{"video" => params}, socket) do
+    user_id = socket.assigns.current_user.id
+    params = Map.put(params, "user_id", user_id)
+
+    case Videos.create_video(params) do
+      {:ok, _video} ->
+        {:noreply,
+          socket
+          |> put_flash(:info, "Video saved successfully!")
+          |> assign(form: to_form(Video.changeset(%Video{}, %{})))
+        }
+
+      {:error, changeset} ->
+        {:noreply, assign(socket, form: to_form(changeset))}
+    end
+  end
+
+  # validate form
+  def handle_event("validate", %{"video" => params}, socket) do
+
+    changeset =
+      socket.assigns.form.source
+      |> Video.changeset(params)
+      |> dbg()
+      |> Map.put(:action, :validate)
+
+    {:noreply, assign(socket, form: to_form(changeset))}
   end
 end
