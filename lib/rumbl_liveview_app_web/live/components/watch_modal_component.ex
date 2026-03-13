@@ -53,7 +53,7 @@ defmodule RumblLiveviewAppWeb.WatchModalComponent do
         <div class="max-h-24 overflow-y-auto mb-4 space-y-2">
           <%= for annotation <- @annotations do %>
             <div class="border rounded-lg p-2 bg-white border-blue-600 border-2">
-              <p class="text-sm font-semibold"><%= annotation.user.name %></p>
+              <p class="text-sm text-blue-600 font-semibold"><%= annotation.user.name %></p>
                 <%= if @editing_annotation && @editing_annotation.id == annotation.id do %>
                   <!-- Edit Form -->
                   <.form for={@annotation_form} phx-submit="update_annotation">
@@ -65,7 +65,7 @@ defmodule RumblLiveviewAppWeb.WatchModalComponent do
                     </div>
                   </.form>
                 <% else %>
-                <!-- Normal Display -->
+
                 <p class="text-sm text-gray-700"><%= annotation.content %></p>
                 <p class="flex justify-start text-gray-700 text-xs">
                   <%= format_ph_time(annotation.inserted_at) %>
@@ -88,6 +88,7 @@ defmodule RumblLiveviewAppWeb.WatchModalComponent do
                     </button>
                   </div>
                 <% end %>
+
               <% end %>
             </div>
           <% end %>
